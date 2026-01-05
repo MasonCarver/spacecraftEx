@@ -1,0 +1,277 @@
+/* App.css */
+
+/* ---------- Base / Page ---------- */
+:root {
+  --bg0: #070b12;
+  --bg1: #07131f;
+  --panel: rgba(8, 24, 34, 0.85);
+  --border: rgba(255, 255, 255, 0.65);
+  --border-soft: rgba(255, 255, 255, 0.35);
+  --text: rgba(255, 255, 255, 0.9);
+  --muted: rgba(255, 255, 255, 0.65);
+
+  --green: #22c55e;
+  --green-border: #2bf06a;
+
+  --red: #ef4444;
+  --red-border: #ff3b3b;
+
+  --shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  --radius: 6px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  --sans: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  color: var(--text);
+  font-family: var(--sans);
+  background: radial-gradient(
+      1200px 600px at 20% 10%,
+      #0b2a3b 0%,
+      transparent 55%
+    ),
+    radial-gradient(900px 600px at 80% 30%, #0a1f33 0%, transparent 60%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+}
+
+/* Center the whole app like the example */
+#root {
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+/* ---------- Main Container ---------- */
+/* Put this class on your top wrapper component */
+.spacecraft-builder {
+  width: min(980px, 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(8, 25, 36, 0.92),
+    rgba(7, 18, 28, 0.9)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: var(--shadow);
+  border-radius: 10px;
+  padding: 28px 28px 34px;
+}
+
+/* ---------- Headings ---------- */
+.spacecraft-builder h1,
+.spacecraft-builder .title {
+  margin: 0 0 14px;
+  font-family: var(--mono);
+  font-size: 26px;
+  letter-spacing: 0.5px;
+}
+
+.spacecraft-builder h2,
+.spacecraft-builder .section-title {
+  margin: 22px 0 12px;
+  font-family: var(--mono);
+  font-size: 18px;
+  letter-spacing: 0.4px;
+  color: var(--text);
+}
+
+/* ---------- Form ---------- */
+.item-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.item-form input,
+.item-form textarea,
+.item-form select {
+  width: 100%;
+  background: rgba(4, 18, 28, 0.9);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 12px;
+  outline: none;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.item-form textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.item-form input::placeholder,
+.item-form textarea::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+  font-family: var(--mono);
+}
+
+.item-form input:focus,
+.item-form textarea:focus,
+.item-form select:focus {
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Checkbox row like “Agree to Terms” */
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(4, 18, 28, 0.45);
+}
+
+.form-row label {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.form-row input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Align add button to the right like the example */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2px;
+}
+
+/* ---------- Buttons ---------- */
+button {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 10px 18px;
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--border-soft);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* Add button (green outline) */
+.btn-add {
+  border-color: var(--green-border);
+  color: var(--text);
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.15);
+}
+
+.btn-add:hover {
+  background: rgba(34, 197, 94, 0.12);
+}
+
+/* Delete button (red outline) */
+.btn-delete {
+  border-color: var(--red-border);
+  color: var(--text);
+  box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.15);
+}
+
+.btn-delete:hover {
+  background: rgba(239, 68, 68, 0.12);
+}
+
+/* ---------- Inventory List ---------- */
+.inventory {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.item-card {
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 18px;
+  background: rgba(4, 18, 28, 0.55);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 18px;
+  align-items: start;
+}
+
+.item-card h3,
+.item-card .item-name {
+  margin: 0 0 10px;
+  font-family: var(--mono);
+  font-size: 18px;
+  letter-spacing: 0.2px;
+}
+
+.item-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.item-details strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Keep delete button aligned to the right like example */
+.item-action {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding-top: 6px;
+}
+
+/* ---------- Simple “invalid field” support ---------- */
+/* Add className="invalid" when a field fails validation */
+.invalid {
+  border-color: var(--red-border) !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.15);
+}
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width: 640px) {
+  .spacecraft-builder {
+    padding: 18px 16px 22px;
+  }
+
+  .item-card {
+    grid-template-columns: 1fr;
+  }
+
+  .item-action {
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+
+  .form-actions {
+    justify-content: stretch;
+  }
+
+  .btn-add {
+    width: 100%;
+  }
+}
